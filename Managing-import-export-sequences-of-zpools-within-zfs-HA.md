@@ -27,11 +27,11 @@ tA is attempting to mount a lustre target on pA on hA and at the same time a dev
 4. tA attempts to import pA on hA but fails as its already imported
 
 #### scenario 2:
-1. # tB lists imported zpools on hA , not finding pA
-2. # tB imports pA on hA
-3. # tA lists imported zpools on hA and finds pA already imported
-4. # tB finishes device scan operation on pA and exports pA from hA
-5. # tA attempts to create dataset on pA which it assumes is already imported on hA, operation fails because pool is not imported on hA 
+1. tB lists imported zpools on hA , not finding pA
+2. tB imports pA on hA
+3. tA lists imported zpools on hA and finds pA already imported
+4. tB finishes device scan operation on pA and exports pA from hA
+5. tA attempts to create dataset on pA which it assumes is already imported on hA, operation fails because pool is not imported on hA 
  
 Thread lock objects have been used to try to prevent these races from occurring, using the premise that when performing an import export transition, the zpool in question will not be imported and exported by another thread during the period of the transition.
 
