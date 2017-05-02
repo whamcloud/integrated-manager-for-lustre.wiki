@@ -10,7 +10,7 @@ Software locks are used to protect from races during import-export sequences occ
 When IML processes a zpool to either scan datasets to detect existing file systems or to create or remove filesystem information, the relevant zpool has to be imported and then exported on the relevant host.
 This usually consists of listing the zpools currently imported, and if the desired zpool is not within the list, attempting to import the zpool. Once imported the relevant operation can be completed and depending on the operation the zpool is then exported (after a device scan or stopping a target) or remains imported (after starting a target).
 
-#### locking
+### locking
 
 Race conditions can exist during a import-export sequence due to the multithreaded/multiprocessor nature of IML. 
 
@@ -35,7 +35,7 @@ Thread lock objects have been used to try to prevent these races from occurring,
 
 The failure due to the race condition in scenario 2 is averted using locking. tB takes a lock on pA before step #2, therefore before #3, when tA attempts to lock on pA, it has to wait until tB releases the lock (which happens after step #4). The new order of events in scenario 2 when locks are utilised becomes 1, 2, 4, 3, 5 and the failure is averted.
 
-###  inte4r-process locking
+###  inter-process locking
 
 Another consideration is what happens when multiple processes are active which run IML code and perform independent import-export sequences on zpools.
 
