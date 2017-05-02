@@ -14,11 +14,9 @@ This usually consists of listing the zpools currently imported, and if the desir
 
 Race conditions can exist during a import-export sequence due to the multithreaded/multiprocessor nature of IML. 
 
-following are a couple of examples: 
+Given the situation where tA is attempting to mount a lustre target on pA on hA and at the same time a device scan is performed on a separate thread on the same host, two example scenarios of race conditions are listed below:
 
 abbreviations: t=thread, p=pool, h=host
-
-tA is attempting to mount a lustre target on pA on hA and at the same time a device scan is performed on a separate thread on the same host 
 
 #### scenario 1:
 1. tA lists imported zpools on hA, not finding pA
