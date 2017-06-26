@@ -20,6 +20,9 @@ yum-config-manager --add-repo http://mirror.centos.org/centos/7/extras/x86_64/
    * gpgkey=http://mirror.centos.org/centos/RPM-GPG-KEY-CentOS-7
 
 5. scp the build to the `adm` node and copy into the /tmp directory.
+```
+scp -P 2200 ~/Downloads/ee-3.1.1.0.tar.gz vagrant@127.0.0.1:/tmp
+```
 6. Install the build:
 ```
 su -
