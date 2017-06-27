@@ -13,7 +13,7 @@ In the example above, this will map `/Users/uname/repos/` on your local machine 
 ```
 vagrant reload
 ```
-Now, ssh into the `adm` virtual machine and run `ls /repos` directory. You should now see your repos on your virtual machine.
+Now, ssh into the `adm` virtual machine and run `ls /repos`. You should now see your repos on your virtual machine.
 
 ## Installing IML:
 1. Verify the following vagrant plugins are installed:
