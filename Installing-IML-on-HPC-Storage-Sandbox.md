@@ -41,13 +41,14 @@ EOF
 ```
 4. Exit from the vagrant box and scp the build to the /tmp directory in your admin node. For example, if your admin node is running on port 2200 (you can verify this with `vagrant ssh-config`) and the build is in your Downloads folder:
 ```
-scp -P 2200 ~/Downloads/ee-3.1.1.0.tar.gz vagrant@127.0.0.1:/tmp
+scp -P 2200 ~/Downloads/ee-3.1.1.0.tar.gz vagrant@127.0.0.1:~
 # password is "vagrant"
 ```
 5. ssh into the admin box and install the build:
 ```
 vagrant ssh
-[vagrant@ct7-adm ~]$ su -
+[vagrant@ct7-adm ~]$ mv ~/<buildname>.tar.gz /tmp
+[vagrant@ct7-adm ~]$ su - 
 [vagrant@ct7-adm ~]$ cd /tmp
 [vagrant@ct7-adm ~]$ tar xvf <buildname>.tar.gz
 [vagrant@ct7-adm ~]$ cd <build folder>
@@ -66,4 +67,4 @@ You should now be able to see IML when navigating to https://ct7-adm.lfs.local:8
 ct7-mds[1,2].lfs.local
 ct7-oss[1,2].lfs.local
 ```
-This will take some time (around 20 to 30 minutes) but all four servers should add successfully. Once added, 
+This will take some time (around 20 to 30 minutes) but all four servers should add successfully.
