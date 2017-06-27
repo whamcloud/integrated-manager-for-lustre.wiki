@@ -14,6 +14,7 @@ vagrant plugin install vagrant-vbguest
 3. Run the following commands on the admin box:
 
 ```
+# password: vagrant
 su -
 yum -y install epel-release
 yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/manager-for-lustre/repo/epel-7/managerforlustre-manager-for-lustre-epel-7.repo
