@@ -4,6 +4,17 @@ Please refer to https://github.com/intel-hpdd/vagrantfiles on how to create a vi
 ## Notes:
 - You will be logging into your vagrant box as the vagrant user, which has the ability to run with root privilege. When running as root, you will need to specify the vargrant user's password. The password is `vagrant`. 
 
+## Enabling synced folders
+The vagrant file under ~/vagrant-projects/vhpc will setup a cluster that will allow us to install IML and quickly be able to add servers. If you would like to run this as a development environment, you will need to map your repos folder on your local machine to some location on the `adm` virtual machine. As it turns out, creating such a mapping is very easy. Open your vagrant file under ~/vagrant-projects/vhpc and add the following line under the `Create an admin server for the cluster` section:
+```
+adm.vm.synced_folder "/Users/uname/repos/", "/repos", type: "rsync"
+```
+In the example above, this will map `/Users/uname/repos/` on your local machine to `/repos` on the virtual machine. Modify the path such that it matches where your repos exist. If you already started your vagrant cluster you will need to reload it with:
+```
+vagrant reload
+```
+Now, ssh into the `adm` virtual machine and run `ls /repos` directory. You should now see your repos on your virtual machine.
+
 ## Installing IML:
 1. Verify the following vagrant plugins are installed:
 ```
