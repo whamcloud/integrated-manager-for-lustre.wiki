@@ -66,7 +66,6 @@ https://ct7-adm.lfs.local:8443
 ## Adding Servers and Creating a File System
 You should now be able to see IML when navigating to https://ct7-adm.lfs.local:8443. Click on the login link at the top right and log in as the admin. Next, go to the server configuration page and add the following servers:
 ```
-ct7-mds[1,2].lfs.local
-ct7-oss[1,2].lfs.local
+ct7-mds[1,2].lfs.local,ct7-oss[1,2].lfs.local
 ```
 This will take some time (around 20 to 30 minutes) but all four servers should add successfully.
