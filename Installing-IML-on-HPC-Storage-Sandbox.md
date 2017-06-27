@@ -47,8 +47,10 @@ scp -P 2200 ~/Downloads/ee-3.1.1.0.tar.gz vagrant@127.0.0.1:~
 5. ssh into the admin box and install the build:
 ```
 vagrant ssh
+[vagrant@ct7-adm ~]$ sudo chown root ee-3.1.1.0.tar.gz
+[vagrant@ct7-adm ~]$ sudo chgrp root ee-3.1.1.0.tar.gz
 [vagrant@ct7-adm ~]$ mv ~/<buildname>.tar.gz /tmp
-[vagrant@ct7-adm ~]$ su - 
+[vagrant@ct7-adm ~]$ su - # password is `vagrant`
 [vagrant@ct7-adm ~]$ cd /tmp
 [vagrant@ct7-adm ~]$ tar xvf <buildname>.tar.gz
 [vagrant@ct7-adm ~]$ cd <build folder>
