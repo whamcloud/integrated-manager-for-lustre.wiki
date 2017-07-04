@@ -105,7 +105,7 @@ lctl list_nids
 ```
 5. Mount the lustre filesystem:
 ```
-mount -t lustre 10.73.20.11@tcp,10.73.20.12@tcp:/fs /mnt/fs
+mount -t lustre 10.73.20.11@tcp:10.73.20.12@tcp:/fs /mnt/fs
 ```
 6. Use the filesystem. You can test the mount by creating a large file and then checking the results:
 ```
