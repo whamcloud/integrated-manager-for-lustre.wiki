@@ -2,52 +2,66 @@
 Please refer to https://github.com/intel-hpdd/vagrantfiles on how to create a virtual HPC storage cluster with vagrant before attempting to install IML.
 
 ## Notes:
-- You will be logging into your vagrant box as the vagrant user, which has the ability to run with root privilege. When running as root, you will need to specify the vargrant user's password. The password is `vagrant`. 
+- You will be logging into your vagrant box as the vagrant user, which has the ability to run with root privilege. To elevate privileges to the root account, use the sudo command. The vagrant user does not require a password to run sudo. Should there ever be a need to login as root directly, the root password is also "vagrant". 
+
+    To acquire a root shell, use sudo in either one of the following invocations:
+    ```
+    sudo -s
+    ```
+    or
+    ```
+    sudo su -
+    ```
 
 ## Installing IML:
 1. Verify the following vagrant plugins are installed:
-```
-vagrant plugin install vagrant-shell-commander
-```
-
+    ```
+    vagrant plugin install vagrant-shell-commander
+    ```
 2. Obtain the desired build from http://jenkins.lotus.hpdd.lab.intel.com/
 3. Install epel-release and configure necessary repos on each virtual machine:
-
-```
-vagrant sh -c '\
-sudo yum -y install epel-release && \
-sudo yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/manager-for-lustre/repo/epel-7/managerforlustre-manager-for-lustre-epel-7.repo && \
-sudo yum-config-manager --add-repo http://mirror.centos.org/centos/7/extras/x86_64/ && \
-sudo ed <<EOF /etc/yum.repos.d/mirror.centos.org_centos_7_extras_x86_64_.repo
-/enabled/a
-gpgcheck=1
-gpgkey=http://mirror.centos.org/centos/RPM-GPG-KEY-CentOS-7
-.
-wq
-EOF
-'
-```
+    ```
+    vagrant ssh -c '\
+    sudo yum -y install epel-release && \
+    sudo yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/manager-for-lustre/repo/epel-7/managerforlustre-manager-for-lustre-epel-7.repo && \
+    sudo yum-config-manager --add-repo http://mirror.centos.org/centos/7/extras/x86_64/ && \
+    sudo ed <<EOF /etc/yum.repos.d/mirror.centos.org_centos_7_extras_x86_64_.repo
+    /enabled/a
+    gpgcheck=1
+    gpgkey=http://mirror.centos.org/centos/RPM-GPG-KEY-CentOS-7
+    .
+    wq
+    EOF
+    '
+    ```
 4. Exit from the vagrant box and scp the build to the /tmp directory in your admin node. For example, if your admin node is running on port 2200 (you can verify this with `vagrant ssh-config`) and the build is in your Downloads folder:
-```
-scp -P 2200 ~/Downloads/ee-3.1.1.0.tar.gz vagrant@127.0.0.1:~
-# password is "vagrant"
-```
+    ```
+    scp -P 2200 ~/Downloads/ee-3.1.1.0.tar.gz vagrant@127.0.0.1:/tmp/.
+    # password is "vagrant"
+    ```
+    Alternatively, use the output of `vagrant ssh-config` to create a temporary SSH configuration for the `scp` command. This is most useful when there will be a lot of interaction with a node from outside the VM:
+    ```
+    [user@mini iml]$ vagrant ssh-config | tee sshcfg| grep ^Host
+    Host adm
+    Host mds1
+    ...
+    [user@mini iml]$ scp -F sshcfg ~/Media/ee-3.1.1.0.tar.gz adm:/tmp/.
+    ee-3.1.1.0.tar.gz                                                 100%  130MB  69.5MB/s   00:01    
+    ```
+    This allows you to use the Host name referenced in the ssh config to identify individual nodes in the Vagrant environment, and means you do not have to track the port numbers or use a password. In the above example, the file is copied on to the `adm` VM.
 5. ssh into the admin box and install the build:
-```
-vagrant ssh
-[vagrant@ct7-adm ~]$ sudo chown root ee-3.1.1.0.tar.gz
-[vagrant@ct7-adm ~]$ sudo chgrp root ee-3.1.1.0.tar.gz
-[vagrant@ct7-adm ~]$ mv ~/<buildname>.tar.gz /tmp
-[vagrant@ct7-adm ~]$ su - # password is `vagrant`
-[vagrant@ct7-adm ~]$ cd /tmp
-[vagrant@ct7-adm ~]$ tar xvf <buildname>.tar.gz
-[vagrant@ct7-adm ~]$ cd <build folder>
-[vagrant@ct7-adm ~]$ ./install --no-dbspace-check
-```
+    ```
+    vagrant ssh
+    [vagrant@ct7-adm ~]$ sudo su - # (or "sudo -s")
+    [vagrant@ct7-adm ~]# cd /tmp
+    [vagrant@ct7-adm ~]# tar xvf <buildname>.tar.gz
+    [vagrant@ct7-adm ~]# cd <build folder>
+    [vagrant@ct7-adm ~]# ./install --no-dbspace-check
+    ```
 6. Update the /etc/hosts file on your computer to include the following line:
-```
-127.0.0.1 ct7-adm.lfs.local
-```
+    ```
+    127.0.0.1 ct7-adm.lfs.local
+    ```
 7. Finally, test that a connection can be made to IML by going to the following link in your browser:
 https://ct7-adm.lfs.local:8443
 
@@ -74,7 +88,7 @@ After the selections have been made, click the button to create the filesystem. 
 ## Setting up Clients
 In your vagrant folder, run the following script to prepare both client c1 and c2:
 ```
-vagrant sh -c '\
+vagrant ssh -c '\
 sudo yum-config-manager --add-repo=https://ct7-adm.lfs.local/client/7 && \
 echo "gpgcheck=0" | sudo tee --append /etc/yum.repos.d/ct7-adm.lfs.local_client_7.repo && \
 echo "sslverify=0" | sudo tee --append /etc/yum.repos.d/ct7-adm.lfs.local_client_7.repo && \
@@ -89,7 +103,7 @@ vagrant ssh c1
 ```
 2. Create a mount directory (it's a good idea to use the same name as the filesystem you created).
 ```
-mkdir -p /mnt/fs
+sudo mkdir -p /mnt/fs
 ```
 3.  Note the NID for the MGS. You can get this by looking at the lustre network interface in the GUI on the server detail page for mds1 or you can run the following command:
 ```
@@ -105,9 +119,9 @@ lctl list_nids
 ```
 5. Mount the lustre filesystem:
 ```
-mount -t lustre 10.73.20.11@tcp:10.73.20.12@tcp:/fs /mnt/fs
+sudo mount -t lustre 10.73.20.11@tcp:10.73.20.12@tcp:/fs /mnt/fs
 ```
-6. Use the filesystem. You can test the mount by creating a large file and then checking the results:
+6. Use the filesystem. You can test the mount by creating a large file and then checking the results (for testing, it is simplest to use the root account):
 ```
 dd if=/dev/urandom of=/mnt/fs/testfile1.txt bs=1G count=1; cp /mnt/fs/testfile1.txt /mnt/fs/testfile2.txt;
 lfs df -h
@@ -125,5 +139,3 @@ OST0007             : inactive device
 
 filesystem summary:        11.6G      132.6M       10.4G   1% /mnt/fs
 ```
-
-
