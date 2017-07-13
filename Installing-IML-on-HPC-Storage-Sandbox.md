@@ -21,7 +21,7 @@ Please refer to https://github.com/intel-hpdd/vagrantfiles on how to create a vi
 2. Obtain the desired build from http://jenkins.lotus.hpdd.lab.intel.com/
 3. Install epel-release and configure necessary repos on each virtual machine:
     ```
-    vagrant ssh -c '\
+    vagrant sh -c '\
     sudo yum -y install epel-release && \
     sudo yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/manager-for-lustre/repo/epel-7/managerforlustre-manager-for-lustre-epel-7.repo && \
     sudo yum-config-manager --add-repo http://mirror.centos.org/centos/7/extras/x86_64/ && \
