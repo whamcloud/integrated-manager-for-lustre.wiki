@@ -4,6 +4,7 @@ IML preview 1 requires repo files to be setup on each node prior to use. Differe
 ### Manager node
 
 ```
+yum-config-manager --enable addon-epel$(rpm --eval %rhel)-x86_64
 yum -y install epel-release
 
 yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/manager-for-lustre/repo/epel-7/managerforlustre-manager-for-lustre-epel-7.repo
@@ -21,6 +22,7 @@ EOF
 ### Storage node
 
 ```
+yum-config-manager --enable addon-epel$(rpm --eval %rhel)-x86_64
 yum -y install epel-release
 
 yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/manager-for-lustre/repo/epel-7/managerforlustre-manager-for-lustre-epel-7.repo
@@ -42,6 +44,7 @@ yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/
 ### Client node
 
 ```
+yum-config-manager --enable addon-epel$(rpm --eval %rhel)-x86_64
 yum -y install epel-release
 
 yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/manager-for-lustre/repo/epel-7/managerforlustre-manager-for-lustre-epel-7.repo
