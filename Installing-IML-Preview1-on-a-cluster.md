@@ -36,7 +36,7 @@ gpgkey=http://mirror.centos.org/centos/RPM-GPG-KEY-CentOS-7
 wq
 EOF
 
-yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/lustre/lustre-2.10.0/el7.3.1611/server/]
+yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/lustre/lustre-2.10.0/el7.3.1611/server/
 sed -i -e '1d' -e '2s/^.*$/[lustre]/' -e '/baseurl/s/,/%2C/g' -e '/enabled/a gpgcheck=0' /etc/yum.repos.d/downloads.hpdd.intel.com_public_lustre_lustre-2.10.0_el7.3.1611_server_.repo
 
 yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/latest/el7/
