@@ -62,5 +62,6 @@ EOF
 
 yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/lustre/lustre-2.10.0/el7.3.1611/client/
 
+
 yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/latest/el7/
 ```
