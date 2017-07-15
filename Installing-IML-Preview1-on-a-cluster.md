@@ -7,8 +7,6 @@ IML preview 1 requires repo files to be setup on each node prior to use.  Differ
 yum-config-manager --enable addon-epel$(rpm --eval %rhel)-x86_64
 yum -y install epel-release
 
-
-
 yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/manager-for-lustre/repo/epel-7/managerforlustre-manager-for-lustre-epel-7.repo
 
 yum-config-manager --add-repo http://mirror.centos.org/centos/7/extras/x86_64/
