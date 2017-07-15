@@ -88,7 +88,7 @@ After the selections have been made, click the button to create the filesystem. 
 ## Setting up Clients
 In your vagrant folder, run the following script to prepare both client c1 and c2:
 ```
-vagrant ssh -c '\
+vagrant sh -c '\
 sudo yum-config-manager --add-repo=https://ct7-adm.lfs.local/client/7 && \
 echo "gpgcheck=0" | sudo tee --append /etc/yum.repos.d/ct7-adm.lfs.local_client_7.repo && \
 echo "sslverify=0" | sudo tee --append /etc/yum.repos.d/ct7-adm.lfs.local_client_7.repo && \
