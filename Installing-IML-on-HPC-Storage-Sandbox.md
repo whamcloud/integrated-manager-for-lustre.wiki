@@ -89,9 +89,9 @@ After the selections have been made, click the button to create the filesystem. 
 In your vagrant folder, run the following script to prepare both client c1 and c2:
 ```
 vagrant sh -c '\
-sudo yum-config-manager --add-repo=https://ct7-adm.lfs.local/client/7 && \
-echo "gpgcheck=0" | sudo tee --append /etc/yum.repos.d/ct7-adm.lfs.local_client_7.repo && \
-echo "sslverify=0" | sudo tee --append /etc/yum.repos.d/ct7-adm.lfs.local_client_7.repo && \
+sudo yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/lustre-client/repo/epel-7/managerforlustre-lustre-client-epel-7.repo && \
+sudo yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/latest/el7/
+sed -i -e '1d' -e '2s/^.*$/[e2fsprogs]/' -e '/baseurl/s/,/%2C/g' -e '/enabled/a gpgcheck=0'/etc/yum.repos.d/downloads.hpdd.intel.com_public_e2fsprogs_latest_el7_.repo && \
 sudo yum clean metadata && \
 sudo yum -y install lustre-client && \
 sudo reboot' c1 c2
