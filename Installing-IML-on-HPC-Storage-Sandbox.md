@@ -45,7 +45,7 @@ Please refer to https://github.com/intel-hpdd/vagrantfiles on how to create a vi
    ```
 4. Exit from the vagrant box and scp the build to the /tmp directory in your admin node. For example, if your admin node is running on port 2200 (you can verify this with `vagrant ssh-config`) and the build is in your Downloads folder:
     ```
-    scp -P 2200 ~/Downloads/ee-3.1.1.0.tar.gz vagrant@127.0.0.1:/tmp/.
+    scp -P 2200 ~/Downloads/iml-4.0.0.0.tar.gz vagrant@127.0.0.1:/tmp/.
     # password is "vagrant"
     ```
     Alternatively, use the output of `vagrant ssh-config` to create a temporary SSH configuration for the `scp` command. This is most useful when there will be a lot of interaction with a node from outside the VM:
@@ -54,8 +54,8 @@ Please refer to https://github.com/intel-hpdd/vagrantfiles on how to create a vi
     Host adm
     Host mds1
     ...
-    [user@mini iml]$ scp -F sshcfg ~/Media/ee-3.1.1.0.tar.gz adm:/tmp/.
-    ee-3.1.1.0.tar.gz                                                 100%  130MB  69.5MB/s   00:01    
+    [user@mini iml]$ scp -F sshcfg ~/Media/iml-4.0.0.0.tar.gz adm:/tmp/.
+    iml-4.0.0.0.tar.gz                                                 100%  130MB  69.5MB/s   00:01    
     ```
     This allows you to use the Host name referenced in the ssh config to identify individual nodes in the Vagrant environment, and means you do not have to track the port numbers or use a password. In the above example, the file is copied on to the `adm` VM.
 5. ssh into the admin box and install the build:
