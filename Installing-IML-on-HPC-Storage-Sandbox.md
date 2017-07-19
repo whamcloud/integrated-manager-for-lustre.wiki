@@ -18,7 +18,7 @@ Please refer to https://github.com/intel-hpdd/vagrantfiles on how to create a vi
     ```
     vagrant plugin install vagrant-shell-commander
     ```
-2. Obtain the desired build from http://jenkins.lotus.hpdd.lab.intel.com/
+2. Obtain the preview 1 build from https://github.com/intel-hpdd/intel-manager-for-lustre/releases/download/4.0.0-preview-1/iml-4.0.0.0.tar.gz
 3. Install epel-release and configure necessary repos on each virtual machine:
     ```
     vagrant sh -c '\
