@@ -1,7 +1,3 @@
-# **Developer Information**
-
-***
-
 **git**
 * [git Process](https://github.com/intel-hpdd/intel-manager-for-lustre/wiki/git-Process)
 
