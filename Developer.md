@@ -3,7 +3,7 @@
 ***
 
 **git**
-git Process
+* git Process
 
 **Vagrant Information**
 * [Create HPC Cluster](https://github.com/intel-hpdd/vagrantfiles)
