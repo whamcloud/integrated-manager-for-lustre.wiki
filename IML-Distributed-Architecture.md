@@ -11,4 +11,4 @@ Each repo is a separate entry under the [Intel HPDD organization](https://github
 
 Many of the repos utilize [travis](https://travis-ci.org/) to run their automated tests. Here is an [example](https://travis-ci.org/intel-hpdd/view-server/jobs/257382690). They also are published individually by travis on a public facing package registry; here is an [example](https://yarnpkg.com/en/package/@iml/view-server).
 
-The larger repos may depend on smaller repos for reusable code. In this way, they build complex apps out of small pieces. Here is an (example)[https://github.com/intel-hpdd/view-server/blob/52a1006fa24712362fc3eb833591c50ef86e4402/package.json#L25-L30] of a module depending on other versioned modules.
+The larger repos may depend on smaller repos for reusable code. In this way, they build complex apps out of small pieces. Here is an [example](https://github.com/intel-hpdd/view-server/blob/52a1006fa24712362fc3eb833591c50ef86e4402/package.json#L25-L30) of a module depending on other versioned modules.
