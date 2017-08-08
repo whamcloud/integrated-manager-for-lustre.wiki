@@ -77,3 +77,8 @@ Have to be compiled manually …
    Netcat (nc) needs to be installed
    nc now failing with vm3: nc: read failed (0/4): Broken pipe
 tbc
+
+# References
+* https://stackoverflow.com/questions/4810996/how-to-resolve-configure-guessing-build-type-failure
+* http://web.cecs.pdx.edu/~pkwong/ECE103_files/Resources/Compiler/C_GNU/GCC_Installation/How_to_Install_Cygwin+GCC.htm
+* https://sourceforge.net/p/pdsh/mailman/message/290492/
