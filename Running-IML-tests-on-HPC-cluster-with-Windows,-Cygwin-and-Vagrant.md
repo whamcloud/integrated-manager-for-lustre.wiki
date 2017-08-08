@@ -1,6 +1,8 @@
 # Description
 
-Using Cygwin (*nix like interface on Windows), Vagrant and Virtualbox installed on Windows, run the IML source base Vagrantfile _intel-manager-for-lustre/Vagrantfile_ (with command _vagrant up_) to bring up a functional HPC cluster.
+Using Cygwin (*nix like interface on Windows), Vagrant and Virtualbox installed on Windows, run the IML source Makefile 'ssi_tests' target.
+
+This will, in turn, first destroy any existing HPC cluster created by the makefile, then run the base Vagrantfile _intel-manager-for-lustre/Vagrantfile_ (with command _vagrant up_) to bring up a functional HPC cluster, before proceeding to run the tests.
 
 # Windows environment
 
@@ -33,3 +35,6 @@ When setting up the cluster, I had issues when using multiple host-only, Virtual
 
 ## VBoxManage attachstorage --comment option
 This option has now been removed from the base Vagrantfile, but in version 5.1.26 of Virtualbox on Windows, the _--comment_ of the _VBoxManage attachstorage_ command is not implemented and using it throws an error.
+
+## pdsh and dshbk on Cygwin
+Have to be compiled manually … tbc
