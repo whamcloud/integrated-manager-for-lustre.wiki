@@ -39,43 +39,43 @@ This option has now been removed from the base Vagrantfile, but in version 5.1.2
 ## Compiling pdsh (including dshbak) on Cygwin
 Have to be compiled manually …
 
-1. install automake, libetool, autoconf
-2. [download pdsh source](https://sourceforge.net/projects/pdsh/?source=typ_redirect)
-3. _./configure_ command gives cannot guess build type so ...
-   http://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.sub;hb=HEAD
-   http://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.guess;hb=HEAD
-   config.guess needs to be updated in package configure dir, copy from above locations into pdsh-2.26/configure/
-4. then need to install gcc-{core,g++} libgcc1 gdb make
-   _./configure_ should then complete
-5. after _make && make install_
-   $ /usr/local/bin/pdsh
-   pdsh@tanabarr-MOBL1: module path "/usr/local/lib/pdsh" insecure.
-   pdsh@tanabarr-MOBL1: "/usr/local/lib": Owner not root, current uid, or pdsh executable owner
-   pdsh@tanabarr-MOBL1: Couldn't load any pdsh modules
+### install automake, libetool, autoconf
+### [download pdsh source](https://sourceforge.net/projects/pdsh/?source=typ_redirect)
+### _./configure_ command gives cannot guess build type so ...
+http://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.sub;hb=HEAD
+http://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.guess;hb=HEAD
+config.guess needs to be updated in package configure dir, copy from above locations into pdsh-2.26/configure/
+### install gcc-{core,g++} libgcc1 gdb make
+_./configure_ should then complete
+### after _make && make install_
+$ /usr/local/bin/pdsh
+pdsh@tanabarr-MOBL1: module path "/usr/local/lib/pdsh" insecure.
+pdsh@tanabarr-MOBL1: "/usr/local/lib": Owner not root, current uid, or pdsh executable owner
+pdsh@tanabarr-MOBL1: Couldn't load any pdsh modules
 
-   attempted to install into a different path using --prefix= .. when configuring
-   not successful, problem with not being to change permissions of core cygwin dirs
-   https://github.com/hilmiller/pdsh/issues/16
-   link suggests removing checks, not a good idea but might be a necessary workaround
-   comment out call to _path_permissions_ok() in src/pdsh/mod.c
+attempted to install into a different path using --prefix= .. when configuring
+not successful, problem with not being to change permissions of core cygwin dirs
+https://github.com/hilmiller/pdsh/issues/16
+link suggests removing checks, not a good idea but might be a necessary workaround
+comment out call to "_path_permissions_ok()" in src/pdsh/mod.c
 
-   because pdsh usually runs with rsh, not ssh, and we don't have that on Cygwin (and we don't want to have to), configure --with-ssh.
+because pdsh usually runs with rsh, not ssh, and we don't have that on Cygwin (and we don't want to have to), configure --with-ssh.
 
-   Forum reports that people have had trouble compiling pdsh with dynamic modules (meaning Libs?)
+Forum reports that people have had trouble compiling pdsh with dynamic modules (meaning Libs?)
 
-   could try with --prefix=/home/tanabarr which might mean we can avoid the security risk by patching 
+could try with --prefix=/home/tanabarr which might mean we can avoid the security risk by patching 
 
-   ./configure --with-ssh --enable-static-modules --prefix=/home/tanabarr
-   make && make install
+./configure --with-ssh --enable-static-modules --prefix=/home/`username`
+make && make install
 
-   (when retrying install remove /usr/local/{lib,bin}/pdsh*)
+(when retrying install remove /usr/local/{lib,bin}/pdsh*)
 
-   when successful, instead of errors to do with pdsh modules, get "no remote hosts specified" or similar
+when successful, instead of errors to do with pdsh modules, get "no remote hosts specified" or similar
 
-   because we have installed in home dir, need to add /home/<username>/bin to system path
+because we have installed in home dir, need to add /home/`username`/bin to system path
 
-   Netcat (nc) needs to be installed
-   nc now failing with vm3: nc: read failed (0/4): Broken pipe
+Netcat (nc) needs to be installed
+nc now failing with vm3: nc: read failed (0/4): Broken pipe
 tbc
 
 # References
