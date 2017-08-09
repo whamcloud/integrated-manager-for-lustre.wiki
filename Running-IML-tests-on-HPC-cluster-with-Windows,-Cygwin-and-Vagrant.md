@@ -20,13 +20,11 @@ To setup, install the following packages:
 * [Install Cygwin package manager](https://code.google.com/archive/p/apt-cyg/) (optional)
 
 * Clone source
-
-** _git clone git@github.com:intel-hpdd/intel-manager-for-lustre.git_
+_git clone git@github.com:intel-hpdd/intel-manager-for-lustre.git_
 
 * Bring up HPC
-
-** _cd intel-manager-for-lustre_
-** _make ssi\_tests_
+_cd intel-manager-for-lustre_
+_make ssi\_tests_
 
 # Troubleshooting and solutions
 
@@ -59,7 +57,7 @@ pdsh@tanabarr-MOBL1: Couldn't load any pdsh modules
 attempted to install into a different path using --prefix= .. when configuring
 not successful, problem with not being to change permissions of core cygwin dirs
 https://github.com/hilmiller/pdsh/issues/16
-link suggests removing checks, not a good idea but might be a necessary workaround
+link suggests removing checks, not a good idea but might be a necessary workaround:
 comment out call to "_path_permissions_ok()" in src/pdsh/mod.c
 
 because pdsh usually runs with rsh, not ssh, and we don't have that on Cygwin (and we don't want to have to), configure --with-ssh.
