@@ -17,11 +17,14 @@ To setup, install the following packages:
 * [Install Virtualbox](https://www.virtualbox.org/wiki/Downloads)
 * [Install Vagrant](https://www.vagrantup.com/downloads.html) and then add Vagrant bin directory to system path
 * [Install Cygwin](https://cygwin.com/install.html), selecting make, bash, git and vim packages and perform the relevant configuration of openssh network access (including proxies if needed)
-* [Install Cygwin package manager ](https://code.google.com/archive/p/apt-cyg/) (optional)
+* [Install Cygwin package manager](https://code.google.com/archive/p/apt-cyg/) (optional)
 
 * Clone source
+
 ** _git clone git@github.com:intel-hpdd/intel-manager-for-lustre.git_
+
 * Bring up HPC
+
 ** _cd intel-manager-for-lustre_
 ** _make ssi\_tests_
 
