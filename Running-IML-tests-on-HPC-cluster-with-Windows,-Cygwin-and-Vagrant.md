@@ -60,14 +60,13 @@ pdsh@tanabarr-MOBL1: Couldn't load any pdsh modules
 
 Run configure as follows:
 
-_./configure --with-ssh --enable-static-modules --prefix=/home/`username`_
-_make && make install_
+_./configure --with-ssh --enable-static-modules --prefix=/home/`username`_ && _make && make install_
 
 Because we have installed in home dir, need to add /home/`username`/bin to system path, add the following to your .bashrc:
 
 _export PATH=$PATH:/home/`username`/bin_
 
-## Working around "stdout is not a tty" error when using vagrant cli
+## Work around "stdout is not a tty" error when using vagrant cli
 downgrade from vagrant 1.9.7->1.9.6
 https://github.com/mitchellh/vagrant/issues/8780
 https://github.com/mitchellh/vagrant/issues/8833
