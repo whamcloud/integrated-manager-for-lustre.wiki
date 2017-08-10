@@ -60,7 +60,7 @@ pdsh@tanabarr-MOBL1: Couldn't load any pdsh modules
 
 Run configure as follows:
 
-_./configure --with-ssh --enable-static-modules --prefix=/home/`username`_ && _make && make install_
+_./configure --with-ssh --enable-static-modules --prefix=/home/`username` && make && make install_
 
 Because we have installed in home dir, need to add /home/`username`/bin to system path, add the following to your .bashrc:
 
