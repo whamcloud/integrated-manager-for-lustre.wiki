@@ -85,6 +85,8 @@ https://github.com/mitchellh/vagrant/issues/8764
 various commands failing within Makefile due to inability to parse output of vagrant cli calls
 this is a bug and workaround is to use version 1.9.6 rather than the most recent 1.9.7
 
+## Work around missing getaddrinfo in Cygwin
+https://cygwin.com/ml/cygwin/2006-02/msg00531.html
 ...
 nc now failing with vm3: nc: read failed (0/4): Broken pipe
 tbc
