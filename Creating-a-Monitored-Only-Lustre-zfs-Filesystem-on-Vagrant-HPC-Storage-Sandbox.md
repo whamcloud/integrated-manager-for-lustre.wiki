@@ -38,13 +38,13 @@ fromhttps://github.com/intel-hpdd/intel-manager-for-lustre/releases/download/v4.
 
 4.  Create zfs installer and install the zfs packages on the following servers: mds1, mds2, oss1, and oss2
    ```
-   cd ~/downloads
-   tar xzvf iml-4.0.0.0.tar.gz
-   cd iml-4.0.0.0
-   ./create_installer zfs
-   for i in {2200..2203}; do scp -P $i ~/Downloads/iml-4.0.0.0/lustre-zfs-el7-installer.tar.gz vagrant@127.0.0.1:/tmp/.; done
-   # password is "vagrant"
-   vagrant sh -c 'cd /tmp; sudo tar xzvf lustre-zfs-el7-installer.tar.gz; cd lustre-zfs; sudo ./install' mds1 mds2 oss1 oss2
+    cd ~/downloads
+    tar xzvf iml-4.0.0.0.tar.gz
+    cd iml-4.0.0.0
+    ./create_installer zfs
+    for i in {2200..2203}; do scp -P $i ~/Downloads/iml-4.0.0.0/lustre-zfs-el7-installer.tar.gz vagrant@127.0.0.1:/tmp/.; done
+    # password is "vagrant"
+    vagrant sh -c 'cd /tmp; sudo tar xzvf lustre-zfs-el7-installer.tar.gz; cd lustre-zfs; sudo ./install' mds1 mds2 oss1 oss2
    ```
 
 
