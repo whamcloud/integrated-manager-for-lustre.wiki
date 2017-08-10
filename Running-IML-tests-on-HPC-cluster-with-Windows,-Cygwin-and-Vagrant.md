@@ -87,6 +87,7 @@ this is a bug and workaround is to use version 1.9.6 rather than the most recent
 
 ## Work around missing getaddrinfo in Cygwin
 https://cygwin.com/ml/cygwin/2006-02/msg00531.html
+http://pdplab.it.uom.gr/teaching/gcc_manuals/gnulib.html
 ...
 nc now failing with vm3: nc: read failed (0/4): Broken pipe
 tbc
