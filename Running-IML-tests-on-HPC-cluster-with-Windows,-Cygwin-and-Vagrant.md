@@ -75,15 +75,20 @@ when successful, instead of errors to do with pdsh modules, get "no remote hosts
 
 because we have installed in home dir, need to add /home/`username`/bin to system path
 
+Netcat (nc) needs to be installed
+
 ## Working around "stdout is not a tty" error when using vagrant cli
 downgrade from vagrant 1.9.7->1.9.6
 https://github.com/mitchellh/vagrant/issues/8780
 https://github.com/mitchellh/vagrant/issues/8833
 https://github.com/mitchellh/vagrant/issues/8764
+various commands failing within Makefile due to inability to parse output of vagrant cli calls
+this is a bug and workaround is to use version 1.9.6 rather than the most recent 1.9.7
 
-Netcat (nc) needs to be installed
+...
 nc now failing with vm3: nc: read failed (0/4): Broken pipe
 tbc
+...
 
 # References
 * https://stackoverflow.com/questions/4810996/how-to-resolve-configure-guessing-build-type-failure
