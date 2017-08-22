@@ -1,5 +1,9 @@
 
-IML preview 1 requires repo files to be setup on each node prior to use.  Different nodes have different repo requirements. A tool like PDSH can be used to setup multiple nodes at once. The repo configs are as follows:
+IML preview 2 requires repo files to be setup on each node prior to use.  
+
+Different nodes have different repo requirements. 
+
+A tool like PDSH can be used to setup multiple nodes at once. The repo configs are as follows:
 
 ### Manager node
 
@@ -19,7 +23,7 @@ wq
 EOF
 ```
 
-### Storage node
+### Storage nodes
 
 ```
 yum-config-manager --enable addon-epel$(rpm --eval %rhel)-x86_64
@@ -44,7 +48,7 @@ yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/
 sed -i -e '1d' -e '2s/^.*$/[e2fsprogs]/' -e '/baseurl/s/,/%2C/g' -e '/enabled/a gpgcheck=0' /etc/yum.repos.d/downloads.hpdd.intel.com_public_e2fsprogs_latest_el7_.repo
 ```
 
-### Client node
+### Client nodes
 
 ```
 yum-config-manager --enable addon-epel$(rpm --eval %rhel)-x86_64
