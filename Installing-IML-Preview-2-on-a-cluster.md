@@ -1,9 +1,8 @@
+## Installing IML:
 
-IML preview 2 requires repo files to be setup on each node prior to use.  
+1. Obtain the preview 2 build from https://github.com/intel-hpdd/intel-manager-for-lustre/releases/download/v4.0.0.0P2/iml-4.0.0.0.tar.gz
 
-Different nodes have different repo requirements. 
-
-A tool like PDSH can be used to setup multiple nodes at once. The repo configs are as follows:
+2. Configure the correct yum repos on each node in the IML cluster:
 
 ### Manager node
 
@@ -70,4 +69,12 @@ yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerfor
 
 yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/latest/el7/
 sed -i -e '1d' -e '2s/^.*$/[e2fsprogs]/' -e '/baseurl/s/,/%2C/g' -e '/enabled/a gpgcheck=0' /etc/yum.repos.d/downloads.hpdd.intel.com_public_e2fsprogs_latest_el7_.repo
+```
+
+3. Upload the IML tarball to manager node and install
+
+```
+tar -xzf iml-4.0.0.0.tar.gz
+cd iml-4.0.0.0
+./install
 ```
