@@ -39,7 +39,6 @@ gpgkey=http://mirror.centos.org/centos/RPM-GPG-KEY-CentOS-7
 wq
 EOF
 
-
 yum-config-manager --add-repo https://build.whamcloud.com/lustre-b2_10_last_successful_server/
 sed -i -e '1d' -e '2s/^.*$/[lustre]/' -e '/baseurl/s/,/%2C/g' -e '/enabled/a gpgcheck=0' /etc/yum.repos.d/build.whamcloud.com_lustre-b2_10_last_successful_server_.repo
 
@@ -65,7 +64,6 @@ wq
 EOF
 
 yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/lustre-client/repo/epel-7/managerforlustre-lustre-client-epel-7.repo
-
 
 yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/latest/el7/
 sed -i -e '1d' -e '2s/^.*$/[e2fsprogs]/' -e '/baseurl/s/,/%2C/g' -e '/enabled/a gpgcheck=0' /etc/yum.repos.d/downloads.hpdd.intel.com_public_e2fsprogs_latest_el7_.repo
