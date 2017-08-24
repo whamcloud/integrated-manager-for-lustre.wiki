@@ -166,37 +166,28 @@ vagrant ssh c1
 ```
 sudo mkdir -p /mnt/zfsmo
 ```
-3.  Note the NID for the MGS. You can get this by looking at the lustre network interface in the GUI on the server detail page for mds1 or you can run the following command:
+3. Mount the lustre filesystem:
 ```
-vagrant ssh mds1
-lctl list_nids
-# 10.73.20.11@tcp # Notice this is the lustre network interface
-```
-4. Note the NID for the MDS. You can get this by looking at the lustre network interface in the GUI on the server detail page for mds2 or you can run the following command:
-```
-vagrant ssh mds2
-lctl list_nids
-10.73.20.12@tcp # Notice this is the lustre network interface
-```
-5. Mount the lustre filesystem:
-```
+From the IML GUI, click on the filesystem name (in this case zfsmo) to get the File System Detail.
+From the File System Detail, click on View Client System Information button which will list the command to mount the filesystem on a Lustre client:
+
 sudo mount -t lustre 10.73.20.11@tcp:10.73.20.12@tcp:/fs /mnt/zfsmo
 ```
-6. Use the filesystem. You can test the mount by creating a large file and then checking the results (for testing, it is simplest to use the root account):
+4. Use the filesystem. You can test the mount by creating a large file and then checking the results (for testing, it is simplest to use the root account):
 ```
 dd if=/dev/urandom of=/mnt/zfsmo/testfile1.txt bs=1G count=1; cp /mnt/zfsmo/testfile1.txt /mnt/zfsmo/testfile2.txt;
 lfs df -h
 ----------------------------------------------------------------------------
 UUID                       bytes        Used   Available Use% Mounted on
-fs-MDT0000_UUID             1.7G       25.8M        1.5G   2% /mnt/fs[MDT:0]
-fs-OST0000_UUID             2.9G       33.1M        2.6G   1% /mnt/fs[OST:0]
+zfsmo-MDT0000_UUID             1.7G       25.8M        1.5G   2% /mnt/zfsmo[MDT:0]
+zfsmo-OST0000_UUID             2.9G       33.1M        2.6G   1% /mnt/zfsmo[OST:0]
 OST0001             : inactive device
-fs-OST0002_UUID             2.9G       33.1M        2.6G   1% /mnt/fs[OST:2]
+zfsmo-OST0002_UUID             2.9G       33.1M        2.6G   1% /mnt/zfsmo[OST:2]
 OST0003             : inactive device
-fs-OST0004_UUID             2.9G       33.1M        2.6G   1% /mnt/fs[OST:4]
+zfsmo-OST0004_UUID             2.9G       33.1M        2.6G   1% /mnt/zfsmo[OST:4]
 OST0005             : inactive device
-fs-OST0006_UUID             2.9G       33.1M        2.6G   1% /mnt/fs[OST:6]
+zfsmo-OST0006_UUID             2.9G       33.1M        2.6G   1% /mnt/zfsmo[OST:6]
 OST0007             : inactive device
 
-filesystem summary:        11.6G      132.6M       10.4G   1% /mnt/fs
+filesystem summary:        11.6G      132.6M       10.4G   1% /mnt/zfsmo
 ```
