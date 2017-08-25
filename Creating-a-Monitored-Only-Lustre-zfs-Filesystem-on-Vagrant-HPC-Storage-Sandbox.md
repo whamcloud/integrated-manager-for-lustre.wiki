@@ -179,15 +179,9 @@ dd if=/dev/urandom of=/mnt/zfsmo/testfile1.txt bs=1G count=1; cp /mnt/zfsmo/test
 lfs df -h
 ----------------------------------------------------------------------------
 UUID                       bytes        Used   Available Use% Mounted on
-zfsmo-MDT0000_UUID             1.7G       25.8M        1.5G   2% /mnt/zfsmo[MDT:0]
-zfsmo-OST0000_UUID             2.9G       33.1M        2.6G   1% /mnt/zfsmo[OST:0]
-OST0001             : inactive device
-zfsmo-OST0002_UUID             2.9G       33.1M        2.6G   1% /mnt/zfsmo[OST:2]
-OST0003             : inactive device
-zfsmo-OST0004_UUID             2.9G       33.1M        2.6G   1% /mnt/zfsmo[OST:4]
-OST0005             : inactive device
-zfsmo-OST0006_UUID             2.9G       33.1M        2.6G   1% /mnt/zfsmo[OST:6]
-OST0007             : inactive device
+zfsmo-MDT0000_UUID          4.8G        2.0M        4.8G   0% /mnt/zfsmo[MDT:0]
+zfsmo-OST0000_UUID          9.5G      970.8M        8.6G  10% /mnt/zfsmo[OST:0]
+zfsmo-OST0001_UUID          9.5G      832.5M        8.5G   9% /mnt/zfsmo[OST:1]
 
-filesystem summary:        11.6G      132.6M       10.4G   1% /mnt/zfsmo
+filesystem_summary:        19.0G        1.8G       17.1G   9% /mnt/zfsmo
 ```
