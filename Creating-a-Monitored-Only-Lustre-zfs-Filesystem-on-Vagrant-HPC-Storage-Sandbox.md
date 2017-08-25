@@ -94,12 +94,12 @@ vagrant ssh <server>  and as root (sudo su ) run the following commands:
     genhostid
 ```
 
-The IML GUI should show that the LNET and NID Configuration is updated (IP Address 10.73.20.x to use `Lustre Network 0`). All alets are cleared.
+The IML GUI should show that the LNET and NID Configuration is updated (IP Address 10.73.20.x to use `Lustre Network 0`). All alerts are cleared.
 
 
 ## Creating a monitored only zfs based Lustre filesystem
 
-The lustre filesystem will be created from the command line on zpools and IML GUI will be used to scan for the filesytem.
+The lustre filesystem will be created from the command line on zpools. IML GUI will be used to scan for the filesytem.
 Note that VM Disks (ata-VBOX_HARDDISK...) will be mapped as /dev/sd devices. Use "ls -l /dev/disk/by-id/" to list the VM Disks available. 
 
 - Management Target:
@@ -141,10 +141,10 @@ Note that VM Disks (ata-VBOX_HARDDISK...) will be mapped as /dev/sd devices. Use
     mount -t lustre oss2/ost01 /lustre/zfsmo/ost01
 ```
 
-After all the commands for each had run successfully, use the IML GUI to scan for the filesystem:
+After all the commands for each node had run successfully, use the IML GUI to scan for the filesystem:
     Configuration -> Servers -> Scan for Filesystem.  Use all servers
 
-If Succussfull, in the IML GUI, the filesystem will be available.
+If Successful, in the IML GUI, the filesystem will be available.
 
 ## Setting up Clients
 In your vagrant folder, run the following script to prepare both client c1 and c2:
