@@ -170,9 +170,9 @@ sudo mkdir -p /mnt/zfsmo
 
 From the IML GUI, click on the filesystem name (in this case zfsmo) to get the File System Detail.
 From the File System Detail, click on View Client System Information button which will list the command to mount the filesystem on a Lustre client:
-
+```
 sudo mount -t lustre 10.73.20.11@tcp:10.73.20.12@tcp:/fs /mnt/zfsmo
-
+```
 4. Use the filesystem. You can test the mount by creating a large file and then checking the results (for testing, it is simplest to use the root account):
 ```
 dd if=/dev/urandom of=/mnt/zfsmo/testfile1.txt bs=1G count=1; cp /mnt/zfsmo/testfile1.txt /mnt/zfsmo/testfile2.txt;
