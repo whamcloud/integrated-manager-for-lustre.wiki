@@ -7,8 +7,8 @@ Note: use vagrant ssh-config to get the port each server is running on. The comm
     ```
     vagrant plugin install vagrant-shell-commander
     ```
-2. Download the latest IML build (tarball). For example, the preview 2 build 
-fromhttps://github.com/intel-hpdd/intel-manager-for-lustre/releases/download/v4.0.0.0P2/iml-4.0.0.0.tar.gz
+2. Download the latest IML build (tarball). For example, the preview 3 build 
+from: https://github.com/intel-hpdd/intel-manager-for-lustre/releases/download/v4.0.0.0P3/iml-4.0.0.0.tar.gz
 
 3. Create zfs installer and install the zfs packages on the following servers: mds1, mds2, oss1, and oss2
    ```
@@ -40,15 +40,15 @@ fromhttps://github.com/intel-hpdd/intel-manager-for-lustre/releases/download/v4.
     ```
 3. Update the /etc/hosts file on your computer to include the following line:
     ```
-    127.0.0.1 ct7-adm.lfs.local
+    127.0.0.1 adm.lfs.local
     ```
 4. Test that a connection can be made to IML by going to the following link in your browser:
-https://ct7-adm.lfs.local:8443
+https://adm.lfs.local:8443
 
 ## Adding and Configuring Servers
 You should now be able to see IML when navigating to https://ct7-adm.lfs.local:8443. Click on the login link at the top right and log in as the admin. Next, go to the server configuration page and add the following servers:
 ```
-ct7-mds[1,2].lfs.local,ct7-oss[1,2].lfs.local
+mds[1,2].lfs.local,oss[1,2].lfs.local
 # Make sure to select "Monitored Server Profile" for the servers profile
 ```
 This will take some time (around 5 to 10 minutes) but all four servers should add successfully.
