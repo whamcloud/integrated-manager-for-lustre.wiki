@@ -142,7 +142,7 @@ sudo yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsp
 sudo sed -i -e "1d" -e "2s/^.*$/[e2fsprogs]/" -e "/baseurl/s/,/%2C/g" -e "/enabled/a gpgcheck=0" /etc/yum.repos.d/downloads.hpdd.intel.com_public_e2fsprogs_latest_el7_.repo && \
 sudo yum clean metadata && \
 sudo yum -y install lustre-client && \
-sudo reboot' c1 c2
+sudo reboot' c1
 ```
 Both clients are now running the lustre-client software and are ready to be mounted. To mount a client, do the following:
 1. ssh into the client
