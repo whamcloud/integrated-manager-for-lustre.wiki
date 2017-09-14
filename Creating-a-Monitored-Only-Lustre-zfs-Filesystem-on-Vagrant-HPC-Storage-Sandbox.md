@@ -10,33 +10,7 @@ Note: use vagrant ssh-config to get the port each server is running on. The comm
 2. Download the latest IML build (tarball). For example, the preview 2 build 
 fromhttps://github.com/intel-hpdd/intel-manager-for-lustre/releases/download/v4.0.0.0P2/iml-4.0.0.0.tar.gz
 
-3. Install epel-release and configure necessary repos on each virtual machine:
-    ```
-    vagrant sh -c '\
-    sudo yum -y install epel-release && \
-    sudo yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/manager-for-lustre/repo/epel-7/managerforlustre-manager-for-lustre-epel-7.repo && \
-    sudo yum-config-manager --add-repo http://mirror.centos.org/centos/7/extras/x86_64/ && \
-    sudo ed <<EOF /etc/yum.repos.d/mirror.centos.org_centos_7_extras_x86_64_.repo
-    /enabled/a
-    gpgcheck=1
-    gpgkey=http://mirror.centos.org/centos/RPM-GPG-KEY-CentOS-7
-    .
-    wq
-    EOF
-    '
-    ```
-
-   ```
-   vagrant sh -c '\
-   sudo yum-config-manager --add-repo https://build.whamcloud.com/lustre-b2_10_last_successful_server/ && \
-   sudo sed -i -e "1d" -e "2s/^.*$/[lustre]/" -e "/baseurl/s/,/%2C/g" -e "/enabled/a gpgcheck=0" /etc/yum.repos.d/build.whamcloud.com_lustre-b2_10_last_successful_server_.repo && \
-   sudo yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/latest/el7/ && \
-   sudo sed -i -e "1d" -e "2s/^.*$/[e2fsprogs]/" -e "/baseurl/s/,/%2C/g" -e "/enabled/a gpgcheck=0" /etc/yum.repos.d/downloads.hpdd.intel.com_public_e2fsprogs_latest_el7_.repo
-   ' mds1 mds2 oss1 oss2
-   ```
-
-
-4.  Create zfs installer and install the zfs packages on the following servers: mds1, mds2, oss1, and oss2
+3. Create zfs installer and install the zfs packages on the following servers: mds1, mds2, oss1, and oss2
    ```
        cd ~/downloads
        tar xzvf iml-4.0.0.0.tar.gz
