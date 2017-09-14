@@ -32,11 +32,11 @@ from: https://github.com/intel-hpdd/intel-manager-for-lustre/releases/download/v
 2. ssh into the admin box and install the build:
     ```
     vagrant ssh
-    [vagrant@ct7-adm ~]$ sudo su - # (or "sudo -s")
-    [vagrant@ct7-adm ~]# cd /tmp
-    [vagrant@ct7-adm ~]# tar xvf <buildname>.tar.gz
-    [vagrant@ct7-adm ~]# cd <build folder>
-    [vagrant@ct7-adm ~]# ./install --no-dbspace-check
+    [vagrant@adm ~]$ sudo su - # (or "sudo -s")
+    [vagrant@adm ~]# cd /tmp
+    [vagrant@adm ~]# tar xvf <buildname>.tar.gz
+    [vagrant@adm ~]# cd <build folder>
+    [vagrant@adm ~]# ./install --no-dbspace-check
     ```
 3. Update the /etc/hosts file on your computer to include the following line:
     ```
@@ -46,7 +46,7 @@ from: https://github.com/intel-hpdd/intel-manager-for-lustre/releases/download/v
 https://adm.lfs.local:8443
 
 ## Adding and Configuring Servers
-You should now be able to see IML when navigating to https://ct7-adm.lfs.local:8443. Click on the login link at the top right and log in as the admin. Next, go to the server configuration page and add the following servers:
+You should now be able to see IML when navigating to https://adm.lfs.local:8443. Click on the login link at the top right and log in as the admin. Next, go to the server configuration page and add the following servers:
 ```
 mds[1,2].lfs.local,oss[1,2].lfs.local
 # Make sure to select "Monitored Server Profile" for the servers profile
