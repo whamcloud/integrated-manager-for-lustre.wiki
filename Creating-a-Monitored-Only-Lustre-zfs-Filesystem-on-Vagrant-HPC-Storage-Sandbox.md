@@ -7,7 +7,7 @@ Note: use vagrant ssh-config to get the port each server is running on. The comm
     ```
     vagrant plugin install vagrant-shell-commander
     ```
-2. Download the latest IML build (tarball). For example, the preview 3 build 
+2. Download the latest IML build (tarball). For example, the preview3 build 
 from: https://github.com/intel-hpdd/intel-manager-for-lustre/releases/download/v4.0.0.0P3/iml-4.0.0.0.tar.gz
 
 3. Create zfs installer and install the zfs packages on the following servers: mds1, mds2, oss1, and oss2
