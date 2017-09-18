@@ -38,23 +38,23 @@ Please refer to https://github.com/intel-hpdd/vagrantfiles on how to create a vi
 4. ssh into the admin box and install the build:
     ```
     vagrant ssh
-    [vagrant@ct7-adm ~]$ sudo su - # (or "sudo -s")
-    [vagrant@ct7-adm ~]# cd /tmp
-    [vagrant@ct7-adm ~]# tar xvf <buildname>.tar.gz
-    [vagrant@ct7-adm ~]# cd <build folder>
-    [vagrant@ct7-adm ~]# ./install --no-dbspace-check
+    [vagrant@adm ~]$ sudo su - # (or "sudo -s")
+    [vagrant@adm ~]# cd /tmp
+    [vagrant@adm ~]# tar xvf <buildname>.tar.gz
+    [vagrant@adm ~]# cd <build folder>
+    [vagrant@adm ~]# ./install --no-dbspace-check
     ```
 5. Update the /etc/hosts file on your computer to include the following line:
     ```
-    127.0.0.1 ct7-adm.lfs.local
+    127.0.0.1 adm.lfs.local
     ```
 6. Finally, test that a connection can be made to IML by going to the following link in your browser:
-https://ct7-adm.lfs.local:8443
+https://adm.lfs.local:8443
 
 ## Adding Servers
-You should now be able to see IML when navigating to https://ct7-adm.lfs.local:8443. Click on the login link at the top right and log in as the admin. Next, go to the server configuration page and add the following servers:
+You should now be able to see IML when navigating to https://adm.lfs.local:8443. Click on the login link at the top right and log in as the admin. Next, go to the server configuration page and add the following servers:
 ```
-ct7-mds[1,2].lfs.local,ct7-oss[1,2].lfs.local
+mds[1,2].lfs.local,oss[1,2].lfs.local
 ```
 This will take some time (around 20 to 30 minutes) but all four servers should add successfully.
 
