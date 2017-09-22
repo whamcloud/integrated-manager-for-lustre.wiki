@@ -4,13 +4,10 @@ Please refer to https://github.com/intel-hpdd/vagrantfiles on how to create a vi
 ## Notes:
 - You will be logging into your vagrant box as the vagrant user, which has the ability to run with root privilege. To elevate privileges to the root account, use the sudo command. The vagrant user does not require a password to run sudo. Should there ever be a need to login as root directly, the root password is also "vagrant". 
 
-    To acquire a root shell, use sudo in either one of the following invocations:
+    To acquire a root shell, use:
+
     ```
-    sudo -s
-    ```
-    or
-    ```
-    sudo su -
+    sudo -i
     ```
 
 ## Installing IML:
