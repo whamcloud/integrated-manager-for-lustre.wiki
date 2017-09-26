@@ -7,6 +7,11 @@
 
 
 # Linux
+## Fedora 26
+Install _libvirt_ and Vagrant if not already installed:
+```
+# dnf install libvirt-client libvirt-daemon vagrant-libvirt
+```
 ---
 
 # Windows
