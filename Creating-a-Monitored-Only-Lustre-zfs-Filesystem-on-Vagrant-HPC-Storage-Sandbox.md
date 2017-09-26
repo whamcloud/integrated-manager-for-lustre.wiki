@@ -81,8 +81,8 @@ Note that VM Disks (ata-VBOX_HARDDISK...) will be mapped as /dev/sd devices. Use
     vagrant ssh mds1
     sudo -s
     #note use /dev/sdb (512M) for the mgt
-    zpool create mgs -o cachefile=none /dev/disk/by-id/ata-VBOX_HARDDISK_VBe85051d4-e6ae953d -f
-    mkfs.lustre --reformat --failover mds2.lfs.local@tcp --mgs --backfstype=zfs mgs/mgt
+    zpool create mgs -o cachefile=none -o multihost=on /dev/disk/by-id/ata-VBOX_HARDDISK_VBe85051d4-e6ae953d -f
+    mkfs.lustre --reformat --failover 10.73.20.12@tcp --mgs --backfstype=zfs mgs/mgt
     mkdir -p /lustre/mgs
     mount -t lustre mgs/mgt /lustre/mgs
 ```
@@ -91,8 +91,8 @@ Note that VM Disks (ata-VBOX_HARDDISK...) will be mapped as /dev/sd devices. Use
 ```
     vagrant ssh mds2
     sudo -s
-    zpool create mds -o cachefile=none /dev/disk/by-id/ata-VBOX_HARDDISK_VB0729fac1-5420a643 -f
-    mkfs.lustre --reformat --failover mds1.lfs.local@tcp  --mdt --backfstype=zfs --fsname=zfsmo --index=0 --mgsnode=mds1.lfs.local@tcp mds/mdt0
+    zpool create mds -o cachefile=none -o multihost=on /dev/disk/by-id/ata-VBOX_HARDDISK_VB0729fac1-5420a643 -f
+    mkfs.lustre --reformat --failover 10.73.20.11@tcp  --mdt --backfstype=zfs --fsname=zfsmo --index=0 --mgsnode=mds1.lfs.local@tcp mds/mdt0
     mkdir -p /lustre/zfsmo/mdt0
     mount -t lustre mds/mdt0 /lustre/zfsmo/mdt0
 ```
@@ -100,16 +100,16 @@ Note that VM Disks (ata-VBOX_HARDDISK...) will be mapped as /dev/sd devices. Use
 ```
     vagrant ssh oss1
     sudo -s
-    zpool create oss1 -o cachefile=none raidz2 /dev/disk/by-id/ata-VBOX_HARDDISK_VB6f41df02-0d5d2a15 /dev/disk/by-id/ata-VBOX_HARDDISK_VB06b563a9-2539af7b  /dev/disk/by-id/ata-VBOX_HARDDISK_VBb2ec79fb-b900b724 /dev/disk/by-id/ata-VBOX_HARDDISK_VBe2585d74-5267121b -f
-    mkfs.lustre --reformat --failover oss2.lfs.local@tcp  --ost --backfstype=zfs --fsname=zfsmo --index=0 --mgsnode=mds1.lfs.local@tcp oss1/ost00
+    zpool create oss1 -o cachefile=none -o multihost=on raidz2 /dev/disk/by-id/ata-VBOX_HARDDISK_VB6f41df02-0d5d2a15 /dev/disk/by-id/ata-VBOX_HARDDISK_VB06b563a9-2539af7b  /dev/disk/by-id/ata-VBOX_HARDDISK_VBb2ec79fb-b900b724 /dev/disk/by-id/ata-VBOX_HARDDISK_VBe2585d74-5267121b -f
+    mkfs.lustre --reformat --failover 10.73.20.22@tcp  --ost --backfstype=zfs --fsname=zfsmo --index=0 --mgsnode=10.73.20.11@tcp oss1/ost00
     zfs compression=on oss1
     mkdir -p /lustre/zfsmo/ost00
     mount -t lustre oss1/ost00 /lustre/zfsmo/ost00
 
     vagrant ssh oss2
     sudo -s
-    zpool create oss2 -o cachefile=none raidz2 /dev/disk/by-id/ata-VBOX_HARDDISK_VBb7776d10-aba16176 /dev/disk/by-id/ata-VBOX_HARDDISK_VB6657241f-bab2ffed  /dev/disk/by-id/ata-VBOX_HARDDISK_VB0ebfc209-9bbf80c4 /dev/disk/by-id/ata-VBOX_HARDDISK_VB51449aa2-95df9cdc -f
-    mkfs.lustre --reformat --failover oss1.lfs.local@tcp  --ost --backfstype=zfs --fsname=zfsmo --index=1 --mgsnode=mds1.lfs.local oss2/ost01
+    zpool create oss2 -o cachefile=none raidz2 -o multihost=on /dev/disk/by-id/ata-VBOX_HARDDISK_VBb7776d10-aba16176 /dev/disk/by-id/ata-VBOX_HARDDISK_VB6657241f-bab2ffed  /dev/disk/by-id/ata-VBOX_HARDDISK_VB0ebfc209-9bbf80c4 /dev/disk/by-id/ata-VBOX_HARDDISK_VB51449aa2-95df9cdc -f
+    mkfs.lustre --reformat --failover 10.73.20.21@tcp  --ost --backfstype=zfs --fsname=zfsmo --index=1 --mgsnode=10.73.20.11@tcp oss2/ost01
     zfs compression=on oss2
     mkdir -p /lustre/zfsmo/ost01
     mount -t lustre oss2/ost01 /lustre/zfsmo/ost01
