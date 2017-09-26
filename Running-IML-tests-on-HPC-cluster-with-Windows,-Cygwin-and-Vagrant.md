@@ -7,7 +7,14 @@
 
 
 # Linux
-## Fedora 26
+
+Ensure you have the Manager-for-Lustre _vagrant-libvirt_ repository installed:
+
+```
+# dnf copr enable managerforlustre/vagrant-libvirt
+```
+
+## Fedora 25
 Install _libvirt_ and Vagrant if not already installed:
 ```
 # dnf install libvirt-client libvirt-daemon vagrant-libvirt
