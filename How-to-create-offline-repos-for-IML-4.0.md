@@ -27,6 +27,7 @@ The following is a procedure for creating local repos using a CentOS 7 VM.
 6. Use `createrepo` to create repomd (xml-rpm-metadata) repositories:
 
     ```
+    sudo createrepo ./ngompa-dnf-el7/
     sudo createrepo ./e2fsprogs/
     sudo createrepo ./lustre -x '*kmod-spl*' -x '*kmod-zfs*'
     sudo createrepo ./lustre-client
