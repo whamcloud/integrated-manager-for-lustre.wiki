@@ -92,7 +92,7 @@ Note that VM Disks (ata-VBOX_HARDDISK...) will be mapped as /dev/sd devices. Use
     vagrant ssh mds2
     sudo -s
     zpool create mds -o cachefile=none -o multihost=on /dev/disk/by-id/ata-VBOX_HARDDISK_VB0729fac1-5420a643 -f
-    mkfs.lustre --reformat --failover 10.73.20.11@tcp  --mdt --backfstype=zfs --fsname=zfsmo --index=0 --mgsnode=mds1.lfs.local@tcp mds/mdt0
+    mkfs.lustre --reformat --failover 10.73.20.11@tcp  --mdt --backfstype=zfs --fsname=zfsmo --index=0 --mgsnode=10.73.20.11tcp mds/mdt0
     mkdir -p /lustre/zfsmo/mdt0
     mount -t lustre mds/mdt0 /lustre/zfsmo/mdt0
 ```
