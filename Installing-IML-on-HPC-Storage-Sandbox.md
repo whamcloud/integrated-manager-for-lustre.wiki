@@ -72,7 +72,7 @@ After the selections have been made, click the button to create the filesystem. 
 In your vagrant folder, run the following script to prepare both client c1 and c2:
 ```
 vagrant sh -c '\
-sudo yum-config-manager --add-repo https://build.whamcloud.com/jobs-pub/lustre-b2_10/configurations/axis-arch/x86_64/axis-build_type/client/axis-distro/el7/axis-ib_stack/inkernel/builds/26/archive/artifacts/
+sudo yum-config-manager --add-repo https://build.whamcloud.com/jobs-pub/lustre-b2_10/configurations/axis-arch/x86_64/axis-build_type/client/axis-distro/el7/axis-ib_stack/inkernel/builds/29/archive/artifacts/
 sudo yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/latest/el7/ && \
 sudo sed -i -e "1d" -e "2s/^.*$/[e2fsprogs]/" -e "/baseurl/s/,/%2C/g" -e "/enabled/a gpgcheck=0" /etc/yum.repos.d/downloads.hpdd.intel.com_public_e2fsprogs_latest_el7_.repo && \
 sudo yum clean metadata && \
