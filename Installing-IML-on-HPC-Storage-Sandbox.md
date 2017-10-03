@@ -55,6 +55,12 @@ mds[1,2].lfs.local,oss[1,2].lfs.local
 ```
 This will take some time (around 20 to 30 minutes) but all four servers should add successfully.
 
+## Enabling Power Control
+Run the following command outside of the vagrant box:
+```
+vagrant sh -c "sudo yum install -y fence-agents-vbox" adm oss1 oss2 mds1 mds2
+```
+
 ## Configuring Interfaces
 Once all servers have been added, each server will need to know which interface should be assigned the lustre network. Navigate to each server detail page by clicking on the server link. Scroll to the bottom of the server detail page where you will see a list of network interfaces. Click on the `Configure` button and you will be given the option to change the network driver and the network for each interface. 
 
