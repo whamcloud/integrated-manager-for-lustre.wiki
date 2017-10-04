@@ -123,26 +123,12 @@ If Successful, in the IML GUI, the filesystem will be available.
 ## Setting up Clients
 In your vagrant folder, run the following script to prepare both client c1 or c2:
 ```
-vagrant sh c1 -c '\
-sudo yum -y install epel-release && \
-sudo yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/manager-for-lustre/repo/epel-7/managerforlustre-manager-for-lustre-epel-7.repo && \
-sudo yum-config-manager --add-repo http://mirror.centos.org/centos/7/extras/x86_64/ && \
-sudo ed <<EOF /etc/yum.repos.d/mirror.centos.org_centos_7_extras_x86_64_.repo
-/enabled/a
-gpgcheck=1
-gpgkey=http://mirror.centos.org/centos/RPM-GPG-KEY-CentOS-7
-.
-wq
-EOF
-'
-
 vagrant sh -c '\
-sudo yum-config-manager --add-repo https://copr.fedorainfracloud.org/coprs/managerforlustre/lustre-client/repo/epel-7/managerforlustre-lustre-client-epel-7.repo && \
+sudo yum-config-manager --add-repo https://build.whamcloud.com/jobs-pub/lustre-b2_10/configurations/axis-arch/x86_64/axis-build_type/client/axis-distro/el7/axis-ib_stack/inkernel/builds/30/archive/artifacts/
 sudo yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/latest/el7/ && \
 sudo sed -i -e "1d" -e "2s/^.*$/[e2fsprogs]/" -e "/baseurl/s/,/%2C/g" -e "/enabled/a gpgcheck=0" /etc/yum.repos.d/downloads.hpdd.intel.com_public_e2fsprogs_latest_el7_.repo && \
 sudo yum clean metadata && \
-sudo yum -y install lustre-client && \
-sudo reboot' c1
+sudo yum -y install lustre-client' c1 c2
 ```
 Both clients are now running the lustre-client software and are ready to be mounted. To mount a client, do the following:
 1. ssh into the client
