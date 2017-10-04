@@ -81,6 +81,7 @@ vagrant sh -c '\
 sudo yum-config-manager --add-repo https://build.whamcloud.com/jobs-pub/lustre-b2_10/configurations/axis-arch/x86_64/axis-build_type/client/axis-distro/el7/axis-ib_stack/inkernel/builds/30/archive/artifacts/
 sudo yum-config-manager --add-repo https://downloads.hpdd.intel.com/public/e2fsprogs/latest/el7/ && \
 sudo sed -i -e "1d" -e "2s/^.*$/[e2fsprogs]/" -e "/baseurl/s/,/%2C/g" -e "/enabled/a gpgcheck=0" /etc/yum.repos.d/downloads.hpdd.intel.com_public_e2fsprogs_latest_el7_.repo && \
+sudo sed -i -e "/enabled/a gpgcheck=0" /etc/yum.repos.d/build.whamcloud.com_jobs-pub_lustre-b2_10_configurations_axis-arch_x86_64_axis-build_type_client_axis-distro_el7_axis-ib_stack_inkernel_builds_30_archive_artifacts_.repo && \
 sudo yum clean metadata && \
 sudo yum -y install lustre-client' c1 c2
 ```
