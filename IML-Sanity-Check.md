@@ -1,12 +1,10 @@
 Test Cycle:
 
-[IML 4.0.0 GA](https://jama4.intel.com/perspective.req?docId=19356810&amp;projectId=276)
-
-Test Group
+[IML 4.0.0 GA]
 
 Test Case:
 
-[Sanity Check](https://jama4.intel.com/perspective.req?docId=19355947&amp;projectId=276)
+[Sanity Check]
 
 Description:
 
@@ -36,10 +34,6 @@ Steps:
 | 20 | Once the target is on the failover server, test failback from dropdown menu from the GUI for that target | Target should failback to the primary server with no issue. Warning TargetFailoverAlert is cleared |   | Passed |   |
 | 21 | Verify the help page for IML GUI Click on help for various tabs | The page will open and display information corresponds to the open tab in the IML GUI |   | Passed |   |
 
-Assigned to:
-
-Yahia Hamidi
-
 Modified Date:
 
 11/01/2017
@@ -47,7 +41,3 @@ Modified Date:
 Status:
 
 Passed
-
-Project:
-
-IML
