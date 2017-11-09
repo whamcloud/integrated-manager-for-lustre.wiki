@@ -10,5 +10,4 @@
 
 # Features
 
-- avoid having to import and export zpools during device scans using device_scanner zpool maps and inter-agent communication
 - Use a TSDB for collecting + displaying stats.
