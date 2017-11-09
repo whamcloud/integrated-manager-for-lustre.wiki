@@ -19,8 +19,7 @@ Steps:
 | 5 | Click the &quot;Email Notifications&quot; tab. Check &quot;Clear All&quot;. Check &quot;Host contact alert&quot; and click &quot;Save Selections&quot;. | Dialog closed and no errors occurred. |   | Passed |   |
 | 6 | If power control has not been added and is not green, setup power control before proceeding. Otherwise after running the next step you will either have to get someone to restart your node, reboot the server hosting your cluster, or re-provision your cluster. This is because the next step will shut down a server and if shutdown is run without having power control configured, you will not be able to bring the server back into a usable state without intervention. |   |   | Passed |   |
 | 7 | Open the Alerts section of the Notifications panel and dismiss all alerts. Shutdown a server that has been added to IML. Open the Alerts section of the Notifications panel and wait for the Host contact alert to appear. Note that the Shutdown command is used because the speed at which reboot operations occur on dev clusters is too short to guarantee that a &quot;lost contact&quot; state will occur with the host. | Expected alert appeared. |   | Passed |   |
-| 8 | Check for a new email for the alert at the email address attached to the user. Note: It could take ~5 mins to show up | Email received: 
-New Chroma Alerts: 2017-11-05 20:39:39.364474+00:00 Command Reboot(mds1.lfs.local) failed  |   | Passed |   |
+| 8 | Check for a new email for the alert at the email address attached to the user. Note: It could take ~5 mins to show up | Email received:  New Chroma Alerts: 2017-11-05 20:39:39.364474+00:00 Command Reboot(mds1.lfs.local) failed  |   | Passed |   |
 
 Modified Date:
 
