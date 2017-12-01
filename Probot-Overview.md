@@ -12,5 +12,23 @@
 
 [Probot Repo](https://github.com/probot/probot)
 
+## probot-greenkeeper Algorithm
 
+Event: issue_comment.edited
+ 
+if (the issue is: an open pull request by the greenkeeper bot)
+ 
+if (greenkeeper bot has valid permissions for this repo)
+ 
+Get the pull_requests data with the method: getAll()
+ 
+Extract the statuses_url from pull_requests.data[0]
+ 
+"fetch" the url and loop through the json Array
+ 
+if ("The Travis CI build passed") passCount++
+ 
+if (passCount is valid)
+ 
+    merge the issue onto master
 
