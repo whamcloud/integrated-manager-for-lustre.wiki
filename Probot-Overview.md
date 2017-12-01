@@ -28,7 +28,6 @@
  
 1. if ("The Travis CI build passed") passCount++
  
-1. if (passCount is valid)
- 
+1. if (passCount is valid) 
   - merge the issue onto master
 
