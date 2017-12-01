@@ -14,9 +14,9 @@
 
 ## probot-greenkeeper Algorithm
 
-Event: issue_comment.edited
+1. Event: issue_comment.edited
  
-if (the issue is: an open pull request by the greenkeeper bot)
+1. if (the issue is: an open pull request by the greenkeeper bot)
  
 if (greenkeeper bot has valid permissions for this repo)
  
