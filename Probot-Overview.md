@@ -32,3 +32,5 @@
 
    merge the issue onto master
 
+1. [NodeJS wrapper for the GitHub API](https://octokit.github.io/node-github)
+
