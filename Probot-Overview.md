@@ -12,6 +12,10 @@
 
 [Probot Repo](https://github.com/probot/probot)
 
+[NodeJS wrapper for the GitHub API](https://octokit.github.io/node-github)
+
+
+
 ## probot-greenkeeper Algorithm
 
 1. Event: issue_comment.edited
@@ -31,6 +35,4 @@
 1. if (passCount is valid)
 
    merge the issue onto master
-
-1. [NodeJS wrapper for the GitHub API](https://octokit.github.io/node-github)
 
