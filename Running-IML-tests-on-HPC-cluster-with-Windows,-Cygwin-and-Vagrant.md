@@ -1,1 +1,0 @@
-See https://intel-hpdd.github.io/Online-Help/docs/Contributor_Docs/cd_Running_SSI_Tests.html
