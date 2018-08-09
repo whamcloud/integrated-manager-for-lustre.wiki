@@ -1,1 +1,1 @@
-Check https://intel-hpdd.github.io/Online-Help/ for IML documentation
+Check https://whamcloud.github.io/Online-Help/ for IML documentation
