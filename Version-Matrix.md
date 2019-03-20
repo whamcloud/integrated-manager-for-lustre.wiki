@@ -1,15 +1,16 @@
 |IML|Lustre|ZFS|RHEL|
 |---|:------|:---|:----:|
-|4.0.0|2.10.1|0.7.1|7.4|
-|4.0.1| | | |
-|4.0.2|2.10.2|0.7.3| |
-|4.0.3|2.10.3|0.7.5| |
-|4.0.4| | | |
-|4.0.5| | |7.5|
-|4.0.6|2.10.4|0.7.9| |
-|4.0.7| | | |
-|4.0.8|2.10.5| | |
-|4.0.9.1|2.10.6| |7.6|
+|[4.0.0](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.0.0)|[2.10.1](http://wiki.lustre.org/Lustre_2.10.1_Changelog)|[0.7.1](https://github.com/zfsonlinux/zfs/releases/tag/zfs-0.7.1)|7.4|
+|[4.0.1](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.1.0)| | | |
+|[4.0.2](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.2.0)|[2.10.2](http://wiki.lustre.org/Lustre_2.10.2_Changelog)|[0.7.3](https://github.com/zfsonlinux/zfs/releases/tag/zfs-0.7.3)| |
+|[4.0.3](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.3.0)|[2.10.3](http://wiki.lustre.org/Lustre_2.10.3_Changelog)|[0.7.5](https://github.com/zfsonlinux/zfs/releases/tag/zfs-0.7.5)| |
+|[4.0.4](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.4.0)| | | |
+|[4.0.5](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.5.0)| | |7.5|
+|[4.0.6](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.6.0)|[2.10.4](http://wiki.lustre.org/Lustre_2.10.4_Changelog)|[0.7.9](https://github.com/zfsonlinux/zfs/releases/tag/zfs-0.7.9)| |
+|[4.0.7](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.7.0)| | | |
+|[4.0.8](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.8.0)|[2.10.5](http://wiki.lustre.org/Lustre_2.10.5_Changelog)| | |
+|[4.0.9.0](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.9.0)|[2.10.6](http://wiki.lustre.org/Lustre_2.10.6_Changelog)| |7.6|
+|[4.0.9.1](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.9.1)| | | |
 
 ## See Also
 * [Lustre Support Matrix](https://wiki.whamcloud.com/display/PUB/Lustre+Support+Matrix)
