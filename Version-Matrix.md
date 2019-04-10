@@ -11,6 +11,7 @@
 |[4.0.8](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.8.0)|[2.10.5](http://wiki.lustre.org/Lustre_2.10.5_Changelog)| | |
 |[4.0.9.0](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.9.0)|[2.10.6](http://wiki.lustre.org/Lustre_2.10.6_Changelog)| |7.6|
 |[4.0.9.1](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.9.1)| | | |
+|[4.0.10](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.10.0)|[2.10.7](http://wiki.lustre.org/Lustre_2.10.7_Changelog)| | |
 
 ## See Also
 * [Lustre Support Matrix](https://wiki.whamcloud.com/display/PUB/Lustre+Support+Matrix)
