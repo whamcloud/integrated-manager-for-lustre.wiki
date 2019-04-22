@@ -1,1 +1,1 @@
-See https://intel-hpdd.github.io/Online-Help/docs/Contributor_Docs/cd_Lustre_Target_Sequence_Diagrams.html
+See https://whamcloud.github.io/Online-Help/docs/Contributor_Docs/cd_Lustre_Target_Sequence_Diagrams.html
