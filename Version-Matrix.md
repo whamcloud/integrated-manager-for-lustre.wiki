@@ -12,6 +12,7 @@
 |[4.0.9.0](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.9.0)|[2.10.6](http://wiki.lustre.org/Lustre_2.10.6_Changelog)| |7.6|
 |[4.0.9.1](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.9.1)| | | |
 |[4.0.10](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.10.0)|[2.10.7](http://wiki.lustre.org/Lustre_2.10.7_Changelog)| | |
+|[4.0.10.2](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v4.0.10.2)| | | |
 |[5.0.0](https://github.com/whamcloud/integrated-manager-for-lustre/releases/tag/v5.0.0.0)|[2.12.1](http://wiki.lustre.org/Lustre_2.12.1_Changelog)|[0.7.13](https://github.com/zfsonlinux/zfs/releases/tag/zfs-0.7.13)| |
 
 ## See Also
